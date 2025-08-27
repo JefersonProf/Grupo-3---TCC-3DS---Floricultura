@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<!-- DOCTYPE informa ao navegador que este é um documento HTML5 -->
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <!-- meta viewport deixa o layout responsivo em celulares -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Floricultura IsaBella</title>
+
+  <!-- O CSS externo concentra o estilo em um único arquivo -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Boa prática: carregar o JS com defer para só executar após o HTML -->
+  <script src="/script.js" defer></script>
+</head>
+
+<body>
+  <!-- HEADER: área superior com logo, busca e ações -->
+  <!-- <header> é uma tag semântica para cabeçalho da página ou seção -->
+  <header class="site-header">
+    <!-- Logo: <a> é link, <img> ilustra. Use alt para acessibilidade -->
+    <a class="logo" href="#">
+      <!-- Se não tiver imagem local, o texto ainda funciona como logo -->
+      <span aria-hidden="true">🌸</span> IsaBella Flores
+    </a>
+
+    <!-- Formulário de busca: <form> agrupa entradas relacionadas -->
+    <form class="search" action="#" method="GET" role="search" aria-label="Buscar produtos">
+      <!-- <label> melhora a acessibilidade conectando texto ao input -->
+      <label class="sr-only" for="q">O que está procurando?</label>
+      <input id="q" name="q" type="search" placeholder="O que está procurando?" />
+
+      <label class="sr-only" for="destino">Para onde enviar?</label>
+      <input id="destino" name="destino" type="text" placeholder="Para onde enviar?" />
+
+      <!-- Botão de submit envia o formulário -->
+      <button type="submit" title="Pesquisar" aria-label="Pesquisar">
+        🔍
+      </button>
+    </form>
+
+    <!-- Ações rápidas (links simples) -->
+    <nav class="quick-actions" aria-label="Ações rápidas">
+      <a href="#">Ajuda</a>
+      <a href="#" id="btn-entrar">Entrar</a>
+      <a href="#" class="carrinho" aria-label="Abrir carrinho">🛒 <span id="cart-count" aria-live="polite">0</span></a>
+      <!-- Botão do menu mobile -->
+      <button class="hamburger" id="hamburger" aria-label="Abrir menu">☰</button>
+    </nav>
+  </header>
+  <!-- MAIN: conteúdo principal da página -->
+  <main>
+    <!-- HERO / CARROSSEL: destaque grande no topo -->
+    <!-- <section> agrupa conteúdo com um propósito específico -->
+    <section class="hero" aria-label="Promoções em destaque">
+  <article class="slide is-active" data-bg="url('/imagens/banner1.jpg')">
+    <div class="slide-content">
+      <h2>Rosas vermelhas são como o amor…</h2>
+      <p>Nunca saem de moda. Entrega hoje!</p>
+      <a class="btn" href="#produtos">Ver buquês</a>
+    </div>
+  </article>
+
+  <article class="slide" data-bg="url('/imagens/banner2.jpg')">
+    <div class="slide-content">
+      <h2>Buquês para agradecer</h2>
+      <a class="btn" href="#produtos">Conferir</a>
+    </div>
+  </article>
+
+  <article class="slide" data-bg="url('/imagens/banner3.jpg')">
+    <div class="slide-content">
+      <h2>Flores em vaso</h2>
+      <p>Beleza que dura mais. Perfeitas para casa ou escritório.</p>
+      <a class="btn" href="#produtos">Eu quero</a>
+    </div>
+  </article>
+
+  <button class="nav prev" aria-label="Slide anterior">‹</button>
+  <button class="nav next" aria-label="Próximo slide">›</button>
+  <div class="dots" role="tablist" aria-label="Selecionar slide"></div>
+</section>
+
+    <!-- LISTA DE PRODUTOS -->
+    <!-- id="produtos" cria uma âncora para links -->
+    <section id="produtos" class="products">
+      <!-- <h2> é o título da seção (importante para SEO e acessibilidade) -->
+      <h2>Buquês de Flores</h2>
+
+      <!-- Grade de cards: cada produto é um <article> -->
+      <div class="grid">
+        <!-- Exemplo de card simples. 
+             <figure> agrupa imagem e legenda; usamos um plano de fundo
+             gradiente como "imagem" para rodar offline. Troque por <img> local se quiser. -->
+        <article class="card" data-nome="Buquê Romântico" data-preco="149.90">
+          <figure class="thumb" aria-label="Imagem ilustrativa do buquê"></figure>
+          <h3>Buquê Romântico</h3>
+          <p class="price">R$ 149,90</p>
+          <button class="add-cart">Adicionar ao carrinho</button>
+        </article>
+
+        <article class="card" data-nome="Buquê Clássico" data-preco="129.90">
+          <figure class="thumb alt1" aria-label="Imagem ilustrativa do buquê"></figure>
+          <h3>Buquê Clássico</h3>
+          <p class="price">R$ 129,90</p>
+          <button class="add-cart">Adicionar ao carrinho</button>
+        </article>
+
+        <article class="card" data-nome="Girassol Feliz" data-preco="99.90">
+          <figure class="thumb alt2" aria-label="Imagem ilustrativa do buquê"></figure>
+          <h3>Girassol Feliz</h3>
+          <p class="price">R$ 99,90</p>
+          <button class="add-cart">Adicionar ao carrinho</button>
+        </article>
+
+        <article class="card" data-nome="Orquídea Elegante" data-preco="179.90">
+          <figure class="thumb alt3" aria-label="Imagem ilustrativa do buquê"></figure>
+          <h3>Orquídea Elegante</h3>
+          <p class="price">R$ 179,90</p>
+          <button class="add-cart">Adicionar ao carrinho</button>
+        </article>
+
+        <article class="card" data-nome="Lírios Brancos" data-preco="139.90">
+          <figure class="thumb alt4" aria-label="Imagem ilustrativa do buquê"></figure>
+          <h3>Lírios Brancos</h3>
+          <p class="price">R$ 139,90</p>
+          <button class="add-cart">Adicionar ao carrinho</button>
+        </article>
+
+        <article class="card" data-nome="Colorido Alegria" data-preco="119.90">
+          <figure class="thumb alt5" aria-label="Imagem ilustrativa do buquê"></figure>
+          <h3>Colorido Alegria</h3>
+          <p class="price">R$ 119,90</p>
+          <button class="add-cart">Adicionar ao carrinho</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER: rodapé com informações finais -->
+  <footer class="site-footer">
+    <div class="cols">
+      <div>
+        <h4>Sobre nós</h4>
+        <p>Este site de floricultura foi inspirado na filosofia do TEDx, que valoriza o compartilhamento de ideias e o incentivo ao empreendedorismo local. A proposta é oferecer uma plataforma digital voltada ao aprendizado sobre cultivo, sustentabilidade e uso da tecnologia no comércio, estimulando iniciativas criativas no setor.</p>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul>
+          <li>WhatsApp: (11) 90000-0000</li>
+          <li>Email: contato@floricultura.com</li>
+          <li>Endereço: Rua das Rosas, 123</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Siga</h4>
+        <p><a href="#">Instagram</a> · <a href="#">Facebook</a> · <a href="#">X</a></p>
+      </div>
+      <div>
+        <h4>Newsletter</h4>
+        <!-- outro <form> simples só para exemplo -->
+        <form class="newsletter" action="#" method="POST">
+          <label class="sr-only" for="email-news">Seu e-mail</label>
+          <input id="email-news" type="email" placeholder="Seu e-mail" required />
+          <button type="submit">Assinar</button>
+        </form>
+      </div>
+    </div>
+    <p class="copyright">© 2025 IsaBella Flores — Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- Elemento para mensagens (toast) gerenciadas via JS -->
+  <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
